@@ -1,0 +1,297 @@
+/* ===== БАЗОВЫЕ НАСТРОЙКИ СТРАНИЦЫ ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, sans-serif;
+  color: #111827;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background-image: url("assets/siteback.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Лёгкий затемняющий слой над фоном, клики не блокирует */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(15, 23, 42, 0.55),
+      rgba(15, 23, 42, 0.8)
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ===== КАРТОЧКА С ЭФФЕКТОМ СТЕКЛА ===== */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px 20px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78),
+    rgba(248, 250, 252, 0.72)
+  );
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform-origin: center;
+  animation: card-enter 650ms cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  overflow: hidden;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+
+.card-title {
+  margin: 0 auto;
+  font-size: 1.4rem;
+  line-height: 1.18;
+  max-width: 20ch;
+  text-align: center;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.emoji-cat {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(1px);
+}
+
+.buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  position: relative;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+  position: relative;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.28);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: 0 6px 15px rgba(15, 23, 42, 0.25);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ecfdf5;
+}
+
+.btn-yes:hover {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fef2f2;
+}
+
+.btn-no:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+/* Сообщение "подумай ещё раз" */
+.hint {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #4b5563;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== МИКРО-АНИМАЦИЯ СЕРДЕЧКА ПРИ ЗАГРУЗКЕ ===== */
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%) scale(0.6);
+  font-size: 1.6rem;
+  pointer-events: none;
+  opacity: 0;
+  animation: heart-pop 1100ms ease-out forwards;
+}
+
+/* ===== СЛОЙ ДЛЯ СЕРДЕЧЕК/КОНФЕТТИ ===== */
+.hearts-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.flying-heart {
+  position: absolute;
+  font-size: 1.4rem;
+  will-change: transform, opacity;
+  animation: heart-fall 1500ms ease-in forwards;
+}
+
+/* ===== ФИНАЛЬНОЕ СОСТОЯНИЕ (ПОСЛЕ "ДА") ===== */
+.success-title {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.success-text {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  text-align: center;
+  color: #374151;
+}
+
+.video-wrapper {
+  margin-top: 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.45);
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1.1);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px) scale(0.7);
+  }
+}
+
+@keyframes heart-fall {
+  0% {
+    transform: translateY(-20px) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 20px 16px 18px;
+    max-width: 90vw;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    line-height: 1.18;
+    max-width: 19ch;
+  }
+
+  .buttons-row {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+}
+
