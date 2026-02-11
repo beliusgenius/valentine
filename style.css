@@ -273,6 +273,15 @@ body {
 }
 
 /* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  body {
+    background-image: url("assets/siteback_mobile.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
 @media (max-width: 480px) {
   .card {
     padding: 20px 16px 18px;
@@ -294,4 +303,6 @@ body {
     font-size: 0.9rem;
   }
 }
+
+
 
