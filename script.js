@@ -79,8 +79,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     videoWrapper.appendChild(video);
 
+    // Блок с текстом "мы?" и вторым видео
+    const secondSection = document.createElement("div");
+    secondSection.className = "second-section";
+
+    const secondText = document.createElement("p");
+    secondText.className = "second-text";
+    secondText.textContent = "мы?";
+
+    const videoWrapper2 = document.createElement("div");
+    videoWrapper2.className = "video-wrapper video-wrapper-second";
+
+    const video2 = document.createElement("video");
+    video2.src = "assets/video2.mp4";
+    video2.autoplay = true;
+    video2.muted = true;
+    video2.loop = true;
+    video2.playsInline = true;
+
+    videoWrapper2.appendChild(video2);
+    secondSection.appendChild(secondText);
+    secondSection.appendChild(videoWrapper2);
+
     cardContent.appendChild(title);
     cardContent.appendChild(videoWrapper);
+    cardContent.appendChild(secondSection);
+
+    // Запуск fade-in анимации для второго блока
+    setTimeout(() => {
+      secondSection.classList.add("visible");
+    }, 100);
   }
 
   function launchHeartConfetti() {
