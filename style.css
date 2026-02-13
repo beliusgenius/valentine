@@ -60,6 +60,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 420px;
+  max-height: 90vh;
   padding: 24px 20px 20px;
   border-radius: 24px;
   background: linear-gradient(
@@ -74,6 +75,8 @@ body {
   transform-origin: center;
   animation: card-enter 650ms cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-content {
@@ -82,6 +85,10 @@ body {
   gap: 18px;
   align-items: center;
   text-align: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-height: 0;
 }
 
 .card-title {
@@ -222,6 +229,46 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 48vh;
+  object-fit: cover;
+}
+
+/* ===== ВТОРОЙ БЛОК (ТЕКСТ "МЫ?" + ВИДЕО 2) ===== */
+.second-section {
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+.second-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.second-text {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #374151;
+  font-weight: 500;
+}
+
+.video-wrapper-second {
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+}
+
+.video-wrapper-second video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 22vh;
+  object-fit: cover;
 }
 
 /* ===== АНИМАЦИИ ===== */
@@ -304,5 +351,14 @@ body {
   }
 }
 
+/* ===== АДАПТИВНОСТЬ ДЛЯ НИЗКИХ ЭКРАНОВ ===== */
+@media (max-height: 700px) {
+  .video-wrapper video {
+    max-height: 38vh;
+  }
 
+  .video-wrapper-second video {
+    max-height: 18vh;
+  }
+}
 
